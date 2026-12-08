@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>PRfid Webserver</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>LED Steuerung</h1>
+  <p>LED-Status: <strong id="status">...</strong></p>
+  <button onclick="setLed('on')">LED AN</button>
+  <button onclick="setLed('off')">LED AUS</button>
+
+  <script>
+    async function setLed(state) {
+      const res = await fetch('/api/led/' + state);
+      const data = await res.json();
+      document.getElementById('status').innerText = data.led;
+    }
+  </script>
+</body>
+</html>
